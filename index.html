@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Lyliiih ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffccdd 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Enveloppe */
+        .envelope {
+            position: relative;
+            width: 320px;
+            height: 220px;
+            cursor: pointer;
+            transition: transform 0.5s;
+            z-index: 10;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05);
+        }
+
+        .envelope-body {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fff5f9;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(210, 20, 90, 0.3);
+            border: 2px solid #ffc1d6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff85a2;
+            transform-origin: top;
+            transition: transform 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 2;
+        }
+
+        /* Quand l'enveloppe est ouverte, le triangle disparaît complètement */
+        .envelope.open .envelope-flap {
+            transform: rotateX(180deg);
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Carte à l'intérieur */
+        .card {
+            position: absolute;
+            width: 320px;
+            height: 500px;
+            background: white;
+            border-radius: 15px;
+            padding: 35px 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(120px) scale(0.8);
+            opacity: 0;
+            transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            z-index: 1;
+            text-align: center;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border: 3px solid #ffc1d6;
+        }
+
+        /* Supprime la barre de défilement */
+        .card::-webkit-scrollbar {
+            display: none;
+        }
+
+        .card {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .envelope.open .card {
+            transform: translateY(-220px) scale(1);
+            opacity: 1;
+        }
+
+        .card-content {
+            height: auto;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        /* Nom avec effet spécial */
+        .name-container {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .name {
+            font-size: 3em;
+            color: #d4145a;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, #d4145a, #ff6b9d);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+            line-height: 1.2;
+        }
+
+        .nickname {
+            font-size: 1.4em;
+            color: #ff6b9d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+
+        /* Message */
+        .message {
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #555;
+            margin: 15px 0;
+            text-align: left;
+            padding: 0 5px;
+        }
+
+        .poem {
+            font-style: italic;
+            color: #ff6b9d;
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff5f9;
+            border-radius: 10px;
+            font-size: 1.05em;
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        .signature {
+            margin-top: 25px;
+            font-style: italic;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        /* Cœurs volants */
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            opacity: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .heart-float {
+            animation: floatUp 8s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Instructions */
+        .instructions {
+            position: absolute;
+            bottom: 50px;
+            color: #d4145a;
+            font-size: 1em;
+            text-align: center;
+            opacity: 0.8;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* Bouton de fermeture */
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ff6b9d;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9em;
+            display: none;
+            z-index: 100;
+            transition: background 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #d4145a;
+        }
+
+        .envelope.open .close-btn {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <!-- Enveloppe -->
+        <div class="envelope" onclick="openEnvelope()" id="envelope">
+            <div class="envelope-flap"></div>
+            <div class="envelope-body">
+                <div style="text-align: center; color: #d4145a;">
+                    <div style="font-size: 1.8em; margin-bottom: 10px;">💌</div>
+                    <div style="font-size: 1.4em; font-weight: bold;">Pour ma Princesse</div>
+                    <div style="font-size: 1.2em; margin-top: 5px;">Clique pour ouvrir</div>
+                </div>
+            </div>
+            
+            <!-- Carte à l'intérieur -->
+            <div class="card">
+                <button class="close-btn" onclick="closeEnvelope(event)">×</button>
+                
+                <div class="card-content">
+                    <div class="name-container">
+                        <div class="name">Senalai</div>
+                        <div class="nickname">"Lyliiih"</div>
+                    </div>
+                    
+                    <div class="message">
+                        Ma très chère <strong>Lyliiih</strong>,<br><br>
+                        
+                        En ce jour de Saint-Valentin, je voulais te dire...
+                    </div>
+                    
+                    <div class="poem">
+                        Ton sourire est mon soleil,<br>
+                        Ta voix, ma plus belle musique.<br>
+                        Ton nom, le plus doux des poèmes<br>
+                        Que mon cœur ne cesse de répéter.
+                    </div>
+                    
+                    <div class="message">
+                        Tu es l'algorithme parfait dans le code de ma vie.<br>
+                        La fonction qui donne un sens à tout.<br><br>
+                        
+                        Mon amour pour toi est comme une boucle infinie<br>
+                        qui ne connaît ni bugs ni erreurs.<br><br>
+                        
+                        <strong style="color: #d4145a; font-size: 1.2em;">
+                            Je t'aime plus qu'hier,<br>
+                            moins que demain,<br>
+                            pour toujours.
+                        </strong>
+                    </div>
+                    
+                    <div class="signature">
+                        Ton informaticien qui t'adore ❤️<br>
+                        <span style="font-size: 0.9em;">Saint-Valentin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Instructions -->
+        <div class="instructions" id="instructions">
+            💝 Clique sur l'enveloppe pour découvrir le message 💝
+        </div>
+    </div>
+
+    <script>
+        let envelopeOpened = false;
+        
+        function openEnvelope() {
+            if (envelopeOpened) return;
+            
+            const envelope = document.querySelector('.envelope');
+            envelope.classList.add('open');
+            envelopeOpened = true;
+            
+            // Supprimer les instructions
+            document.getElementById('instructions').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('instructions').style.display = 'none';
+            }, 500);
+            
+            // Créer des cœurs volants
+            createFlyingHearts();
+            
+            // Effet sonore
+            playHeartSound();
+        }
+        
+        function closeEnvelope(event) {
+            event.stopPropagation();
+            
+            const envelope = document.querySelector('.envelope');
+            envelope.classList.remove('open');
+            envelopeOpened = false;
+            
+            // Réafficher les instructions
+            document.getElementById('instructions').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('instructions').style.opacity = '0.8';
+            }, 100);
+        }
+        
+        function createFlyingHearts() {
+            const hearts = ['💖', '💗', '💓', '💞', '💕', '💘', '💝'];
+            const scene = document.querySelector('.scene');
+            
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart heart-float';
+                    heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                    
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                    heart.style.animationDelay = (Math.random() * 2) + 's';
+                    
+                    scene.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.remove();
+                        }
+                    }, 9000);
+                }, i * 120);
+            }
+        }
+        
+        function playHeartSound() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                
+                const notes = [523.25, 659.25, 783.99, 880.00];
+                let currentTime = audioContext.currentTime;
+                
+                notes.forEach((freq, index) => {
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    
+                    oscillator.type = 'sine';
+                    oscillator.frequency.setValueAtTime(freq, currentTime);
+                    
+                    gainNode.gain.setValueAtTime(0, currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.2, currentTime + 0.1);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, currentTime + 0.5);
+                    
+                    oscillator.start(currentTime);
+                    oscillator.stop(currentTime + 0.5);
+                    
+                    currentTime += 0.15;
+                });
+            } catch (e) {
+                // Silencieux si l'audio n'est pas supporté
+            }
+        }
+        
+        // Cœurs d'arrière-plan
+        function createBackgroundHearts() {
+            const scene = document.querySelector('.scene');
+            const hearts = ['💖', '💗'];
+            
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = Math.random() * 100 + 'vh';
+                heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                heart.style.opacity = '0.15';
+                heart.style.animation = `floatUp ${Math.random() * 10 + 15}s linear infinite`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                
+                scene.appendChild(heart);
+            }
+        }
+        
+        // Démarrer les cœurs d'arrière-plan
+        createBackgroundHearts();
+        
+        // Fermer en cliquant en dehors
+        document.addEventListener('click', function(event) {
+            const envelope = document.getElementById('envelope');
+            const card = document.querySelector('.card');
+            
+            if (envelopeOpened && card && !card.contains(event.target) && !envelope.contains(event.target)) {
+                closeEnvelope(event);
+            }
+        });
+    </script>
+</body>
+</html>
